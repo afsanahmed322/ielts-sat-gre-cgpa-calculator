@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Credit Afsan — IELTS / SAT / GRE / CGPA</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#0f172a; --bg2:#0ea5a4; --card:#ffffff; --accent:#0b79d0;
+    --glass: rgba(255,255,255,0.08);
+  }
+  *{box-sizing:border-box}
+  body{
+    font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    margin:0; min-height:100vh;
+    background: linear-gradient(135deg,#0f172a 0%, #0ea5a4 100%);
+    display:flex; align-items:center; justify-content:center; padding:28px;
+    color:#0b2447;
+  }
+  .app{
+    width:920px; max-width:98%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(250,250,255,0.98));
+    border-radius:16px; box-shadow: 0 18px 50px rgba(2,6,23,0.45);
+    overflow:hidden; display:flex; flex-direction:row;
+  }
+  /* Left panel - branding */
+  .brand{
+    width:280px; min-width:220px; padding:22px;
+    background: linear-gradient(180deg, rgba(11,121,208,0.08), rgba(11,121,208,0.02));
+    border-right:1px solid rgba(11,121,208,0.06);
+    display:flex; flex-direction:column; gap:12px; align-items:center;
+  }
+  .logo{
+    width:84px; height:84px; border-radius:14px; overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(135deg,#0b79d0,#06b6d4); box-shadow:0 6px 18px rgba(11,121,208,0.2);
+  }
+  .logo img{width:60%; height:auto; filter:brightness(1.05) contrast(1.02);}
+  h1{font-size:20px; margin:6px 0 0 0; text-align:center; color:#06203a;}
+  p.lead{font-size:13px; margin:6px 0 0 0; color:#08304c; text-align:center}
+  .madeby{margin-top:auto; font-size:12px; color:#123b5b; opacity:0.9}
+  .brand .small{
+    width:100%; margin-top:8px; padding:10px; border-radius:10px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.2));
+    text-align:center; font-size:13px; color:#07263b;
+  }
+
+  /* Right panel - content */
+  .content{flex:1; padding:20px 24px; display:flex; flex-direction:column; gap:14px;}
+  .tabs{display:flex; gap:8px; align-items:center; flex-wrap:wrap;}
+  .tab{
+    padding:8px 12px; border-radius:10px; cursor:pointer;
+    background:transparent; border:1px solid transparent; font-weight:600; color:#06324a;
+    transition: all 160ms ease;
+  }
+  .tab.active{
+    background:var(--accent); color:white; box-shadow:0 8px 18px rgba(11,121,208,0.16);
+  }
+
+  .panel{background:var(--card); border-radius:12px; padding:16px; box-shadow:0 6px 18px rgba(2,6,23,0.06);}
+  .grid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px;}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  label{font-size:13px; color:#11364f; font-weight:600}
+  input[type="number"], input[type="text"], select{
+    width:100%; padding:10px 12px; border-radius:10px; border:1px solid #dbe7f1; outline:none;
+    font-size:14px; margin-top:6px;
+  }
+  .row{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+  .actions{display:flex; gap:12px; margin-top:8px}
+  .btn{
+    padding:10px 14px; border-radius:10px; cursor:pointer; border:none;
+    background:var(--accent); color:white; font-weight:700; box-shadow:0 8px 18px rgba(11,121,208,0.14);
+    transform: translateY(0); transition: transform 140ms ease, box-shadow 140ms ease;
+  }
+  .btn.secondary{background:#eef6fb; color:#065986; border:1px solid rgba(6,89,134,0.06)}
+  .btn:active{transform:translateY(2px); box-shadow:0 6px 12px rgba(2,6,23,0.06)}
+  .resultBox{padding:12px; border-radius:10px; background:linear-gradient(180deg,#f8fbff,#ffffff);
+    border:1px solid #e6f0fb; font-weight:700; text-align:center; color:#06324a}
+  .smallmuted{font-size:12px; color:#33607f; margin-top:6px}
+
+  /* CGPA table */
+  table{width:100%; border-collapse:collapse; margin-top:8px}
+  td,th{padding:8px; text-align:left; border-bottom:1px solid #f1f6fb; font-size:13px}
+  .tiny{font-size:12px; color:#285069}
+  .addRow{display:flex; gap:8px; margin-top:8px; align-items:center}
+
+  /* responsive */
+  @media (max-width:880px){
+    .app{flex-direction:column}
+    .brand{width:100%; border-right:0}
+    .content{padding:16px}
+  }
+</style>
+</head>
+<body>
+<div class="app" role="application" aria-label="Credit Afsan calculator app">
+  <aside class="brand">
+    <div class="logo" aria-hidden="true">
+      <!-- placeholder svg logo -->
+      <img src="https://cdn-icons-png.flaticon.com/512/3273/3273883.png" alt="Logo">
+    </div>
+    <h1>Credit Afsan</h1>
+    <p class="lead">IELTS • SAT • GRE • CGPA</p>
+    <div class="small">Deep-think calculators — accurate, fast, clean UI</div>
+    <div class="madeby">Made by Afsan ✦ Save & Publish on GitHub</div>
+  </aside>
+
+  <main class="content">
+    <nav class="tabs" role="tablist" aria-label="Calculator tabs">
+      <button class="tab active" data-tab="ielts">IELTS</button>
+      <button class="tab" data-tab="sat">SAT</button>
+      <button class="tab" data-tab="gre">GRE</button>
+      <button class="tab" data-tab="cgpa">CGPA (Credit)</button>
+    </nav>
+
+    <!-- IELTS Panel -->
+    <section id="ielts" class="panel" role="tabpanel">
+      <div class="row" style="justify-content:space-between; align-items:center;">
+        <div style="max-width:520px">
+          <div class="grid grid-2">
+            <div>
+              <label>Listening (0–9)</label>
+              <input id="ielts-listen" type="number" min="0" max="9" step="0.5" value="7.5">
+            </div>
+            <div>
+              <label>Reading (0–9)</label>
+              <input id="ielts-read" type="number" min="0" max="9" step="0.5" value="7.0">
+            </div>
+            <div>
+              <label>Writing (0–9)</label>
+              <input id="ielts-write" type="number" min="0" max="9" step="0.5" value="6.5">
+            </div>
+            <div>
+              <label>Speaking (0–9)</label>
+              <input id="ielts-speak" type="number" min="0" max="9" step="0.5" value="7.0">
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn" id="calc-ielts">Calculate IELTS</button>
+            <button class="btn secondary" id="reset-ielts">Reset</button>
+            <div style="flex:1"></div>
+            <div class="tiny">Rounding: average rounded to nearest 0.5 band</div>
+          </div>
+        </div>
+
+        <div style="width:260px">
+          <div class="resultBox" id="ielts-result">Overall: —</div>
+          <div class="smallmuted" id="ielts-breakdown">Breakdown will show here</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAT Panel -->
+    <section id="sat" class="panel" role="tabpanel" hidden>
+      <div class="grid" style="grid-template-columns:repeat(3,1fr);">
+        <div>
+          <label>ERW (200–800)</label>
+          <input id="sat-erw" type="number" min="200" max="800" step="10" value="640">
+        </div>
+        <div>
+          <label>Math (200–800)</label>
+          <input id="sat-math" type="number" min="200" max="800" step="10" value="720">
+        </div>
+        <div>
+          <label>Optional: Target/university cutoff</label>
+          <input id="sat-cutoff" type="number" min="400" max="1600" placeholder="e.g., 1400">
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="calc-sat">Calculate SAT</button>
+        <button class="btn secondary" id="reset-sat">Reset</button>
+        <div style="flex:1"></div>
+        <div class="tiny">Total = ERW + Math (max 1600)</div>
+      </div>
+      <div style="margin-top:12px; display:flex; gap:10px; align-items:center;">
+        <div class="resultBox" id="sat-result">Total: —</div>
+        <div style="flex:1">
+          <div class="smallmuted" id="sat-note">Percentage & gap to cutoff will show here</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRE Panel -->
+    <section id="gre" class="panel" role="tabpanel" hidden>
+      <div class="grid grid-3">
+        <div>
+          <label>Verbal (130–170)</label>
+          <input id="gre-verbal" type="number" min="130" max="170" step="1" value="160">
+        </div>
+        <div>
+          <label>Quant (130–170)</label>
+          <input id="gre-quant" type="number" min="130" max="170" step="1" value="162">
+        </div>
+        <div>
+          <label>AWA (0.0–6.0)</label>
+          <input id="gre-awa" type="number" min="0" max="6" step="0.5" value="4.5">
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="calc-gre">Calculate GRE</button>
+        <button class="btn secondary" id="reset-gre">Reset</button>
+        <div style="flex:1"></div>
+        <div class="tiny">Verbal + Quant form 260–340 (combined)</div>
+      </div>
+      <div style="margin-top:12px; display:flex; gap:10px; align-items:center;">
+        <div class="resultBox" id="gre-result">Score: —</div>
+        <div style="flex:1">
+          <div class="smallmuted" id="gre-note">Percentile approximations not included — raw scores shown</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CGPA Panel -->
+    <section id="cgpa" class="panel" role="tabpanel" hidden>
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+        <div style="min-width:180px;">
+          <label>Scale</label>
+          <select id="cgpa-scale">
+            <option value="4">4.0 scale</option>
+            <option value="10">10.0 scale</option>
+          </select>
+        </div>
+        <div style="min-width:220px;">
+          <label>Input type</label>
+          <select id="cgpa-type">
+            <option value="gp">Enter grade point (e.g., 3.5)</option>
+            <option value="pct">Enter % (will convert to scale)</option>
+          </select>
+        </div>
+        <div style="flex:1"></div>
+        <div class="tiny">Add courses/semesters below with credit & grade</div>
+      </div>
+
+      <table id="cgpa-table" aria-live="polite">
+        <thead>
+          <tr><th style="width:40%">Course / Semester</th><th>Credits</th><th>Grade / %</th><th></th></tr>
+        </thead>
+        <tbody id="cgpa-body">
+          <!-- rows injected -->
+        </tbody>
+      </table>
+
+      <div class="addRow">
+        <input id="new-name" type="text" placeholder="Course name (optional)" style="flex:1; padding:8px; border-radius:8px; border:1px solid #e3f0fb">
+        <input id="new-credits" type="number" min="0" step="0.5" placeholder="Credits" style="width:100px; padding:8px; border-radius:8px; border:1px solid #e3f0fb">
+        <input id="new-grade" type="number" step="0.1" placeholder="Grade point or %" style="width:120px; padding:8px; border-radius:8px; border:1px solid #e3f0fb">
+        <button class="btn" id="add-course">Add</button>
+        <button class="btn secondary" id="clear-cgpa">Clear All</button>
+      </div>
+
+      <div style="margin-top:12px; display:flex; gap:10px; align-items:center;">
+        <div class="resultBox" id="cgpa-result">CGPA: —</div>
+        <div style="flex:1">
+          <div class="smallmuted" id="cgpa-note">Weighted average = Σ(grade_point × credits) ÷ Σ credits</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- click sound -->
+<audio id="clickSound" src="https://www.myinstants.com/media/sounds/mouse-click.mp3" preload="auto"></audio>
+
+<script>
+/* ====== Utilities & sound ====== */
+const clickSound = document.getElementById('clickSound');
+function playClick(){ try{ clickSound.currentTime = 0; clickSound.play(); }catch(e){} }
+document.addEventListener('click', e => {
+  // play for button-like elements only
+  if(e.target.closest('button') || e.target.closest('.tab') || e.target.matches('input')) playClick();
+});
+
+/* ====== Tabs ====== */
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    const tab = t.dataset.tab;
+    document.querySelectorAll('main .panel, main section').forEach(s=>s.hidden = true);
+    document.getElementById(tab).hidden = false;
+    // focus first input for convenience
+    setTimeout(()=> {
+      const first = document.getElementById(tab).querySelector('input');
+      if(first) first.focus();
+    }, 120);
+  });
+});
+
+/* ====== IELTS logic ====== */
+function roundIETLS(avg){
+  // Round to nearest 0.5 band following common rule:
+  let floor = Math.floor(avg);
+  let frac = +(avg - floor).toFixed(3);
+  if(frac >= 0.75) return (floor + 1);
+  if(frac >= 0.25) return (floor + 0.5);
+  return floor;
+}
+document.getElementById('calc-ielts').addEventListener('click', ()=>{
+  const l=parseFloat(document.getElementById('ielts-listen').value)||0;
+  const r=parseFloat(document.getElementById('ielts-read').value)||0;
+  const w=parseFloat(document.getElementById('ielts-write').value)||0;
+  const s=parseFloat(document.getElementById('ielts-speak').value)||0;
+  // validate
+  const arr=[l,r,w,s];
+  if(arr.some(x=>x<0 || x>9)){ alert('Enter values between 0 and 9 (step 0.5).'); return; }
+  const avg = (l+r+w+s)/4;
+  const overall = roundIETLS(avg);
+  document.getElementById('ielts-result').innerText = 'Overall: ' + overall.toFixed((overall%1===0)?0:1);
+  document.getElementById('ielts-breakdown').innerText = `Avg: ${avg.toFixed(2)} → rounded to ${overall.toFixed((overall%1===0)?0:1)} (L:${l}, R:${r}, W:${w}, S:${s})`;
+});
+document.getElementById('reset-ielts').addEventListener('click', ()=>{
+  document.getElementById('ielts-listen').value='7.5';
+  document.getElementById('ielts-read').value='7.0';
+  document.getElementById('ielts-write').value='6.5';
+  document.getElementById('ielts-speak').value='7.0';
+  document.getElementById('ielts-result').innerText='Overall: —';
+  document.getElementById('ielts-breakdown').innerText='Breakdown will show here';
+});
+
+/* ====== SAT logic ====== */
+document.getElementById('calc-sat').addEventListener('click', ()=>{
+  const e = parseInt(document.getElementById('sat-erw').value) || 0;
+  const m = parseInt(document.getElementById('sat-math').value) || 0;
+  if(e < 200 || e > 800 || m < 200 || m > 800){ alert('ERW and Math must be between 200 and 800.'); return; }
+  const total = e + m;
+  const pct = (total/1600)*100;
+  document.getElementById('sat-result').innerText = `Total: ${total} /1600`;
+  const cutoff = parseInt(document.getElementById('sat-cutoff').value) || null;
+  if(cutoff){ 
+    const diff = cutoff - total;
+    document.getElementById('sat-note').innerText = `Score ${pct.toFixed(1)}% of max. ${diff>0?('Need '+diff+' more to reach cutoff'):('Above cutoff by '+Math.abs(diff))}.`;
+  } else {
+    document.getElementById('sat-note').innerText = `Score ${pct.toFixed(1)}% of max (1600).`;
+  }
+});
+document.getElementById('reset-sat').addEventListener('click', ()=>{
+  document.getElementById('sat-erw').value='640';
+  document.getElementById('sat-math').value='720';
+  document.getElementById('sat-cutoff').value='';
+  document.getElementById('sat-result').innerText='Total: —';
+  document.getElementById('sat-note').innerText='Percentage & gap to cutoff will show here';
+});
+
+/* ====== GRE logic ====== */
+document.getElementById('calc-gre').addEventListener('click', ()=>{
+  const v = parseInt(document.getElementById('gre-verbal').value) || 0;
+  const q = parseInt(document.getElementById('gre-quant').value) || 0;
+  const a = parseFloat(document.getElementById('gre-awa').value) || 0;
+  if(v<130||v>170||q<130||q>170||a<0||a>6){ alert('Please enter GRE scores in valid ranges.'); return; }
+  const combined = v + q;
+  const pct = ((combined - 260) / (340 - 260)) * 100; // relative between min and max
+  document.getElementById('gre-result').innerText = `Combined: ${combined} (V:${v} + Q:${q}) • AWA: ${a.toFixed(1)}`;
+  document.getElementById('gre-note').innerText = `Score is ${pct.toFixed(1)}% of GRE Verbal+Quant range (260–340). AWA separate.`;
+});
+document.getElementById('reset-gre').addEventListener('click', ()=>{
+  document.getElementById('gre-verbal').value='160';
+  document.getElementById('gre-quant').value='162';
+  document.getElementById('gre-awa').value='4.5';
+  document.getElementById('gre-result').innerText='Score: —';
+  document.getElementById('gre-note').innerText='Percentile approximations not included — raw scores shown';
+});
+
+/* ====== CGPA logic ====== */
+const cgpaBody = document.getElementById('cgpa-body');
+let cgpaRows = []; // {id, name, credits, grade}
+
+function renderCGPATable(){
+  cgpaBody.innerHTML = '';
+  cgpaRows.forEach(row=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><input type="text" data-id="${row.id}" class="c-name" value="${row.name||''}" style="width:100%; padding:6px; border-radius:6px; border:1px solid #eef6fb"></td>
+      <td><input type="number" data-id="${row.id}" class="c-credits" min="0" step="0.5" value="${row.credits}" style="width:100px; padding:6px; border-radius:6px; border:1px solid #eef6fb"></td>
+      <td><input type="number" data-id="${row.id}" class="c-grade" step="0.1" value="${row.grade}" style="width:120px; padding:6px; border-radius:6px; border:1px solid #eef6fb"></td>
+      <td style="width:70px"><button class="btn secondary small-rem" data-id="${row.id}" style="padding:8px 10px">Remove</button></td>
+    `;
+    cgpaBody.appendChild(tr);
+  });
+  attachCGPAEvents();
+  computeCGPA();
+}
+
+function attachCGPAEvents(){
+  document.querySelectorAll('.c-credits').forEach(inp=>{
+    inp.addEventListener('input', () => {
+      const id = inp.dataset.id; const r = cgpaRows.find(x=>x.id==id);
+      r.credits = parseFloat(inp.value) || 0; computeCGPA();
+    });
+  });
+  document.querySelectorAll('.c-grade').forEach(inp=>{
+    inp.addEventListener('input', () => {
+      const id = inp.dataset.id; const r = cgpaRows.find(x=>x.id==id);
+      r.grade = parseFloat(inp.value) || 0; computeCGPA();
+    });
+  });
+  document.querySelectorAll('.c-name').forEach(inp=>{
+    inp.addEventListener('input', () => {
+      const id = inp.dataset.id; const r = cgpaRows.find(x=>x.id==id);
+      r.name = inp.value; // no compute
+    });
+  });
+  document.querySelectorAll('.small-rem').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const id = btn.dataset.id;
+      cgpaRows = cgpaRows.filter(x=>x.id!=id);
+      renderCGPATable();
+    });
+  });
+}
+
+function computeCGPA(){
+  const scale = parseFloat(document.getElementById('cgpa-scale').value) || 4;
+  const type = document.getElementById('cgpa-type').value; // 'gp' or 'pct'
+  let totalCred = 0, totalWeighted = 0;
+  cgpaRows.forEach(r=>{
+    const cred = parseFloat(r.credits) || 0;
+    let gp = parseFloat(r.grade) || 0;
+    if(type === 'pct'){
+      // convert percent to grade point on selected scale (simple linear)
+      gp = (gp/100) * scale;
+    }
+    totalCred += cred;
+    totalWeighted += (gp * cred);
+  });
+  const cgpa = totalCred ? (totalWeighted / totalCred) : 0;
+  document.getElementById('cgpa-result').innerText = totalCred ? `CGPA: ${cgpa.toFixed(3)} / ${scale}` : 'CGPA: —';
+  document.getElementById('cgpa-note').innerText = totalCred ? `Weighted over ${totalCred} credits. (converted on ${scale} scale if % used)` : 'Add courses with credits & grade to compute CGPA';
+}
+
+// Add course button
+document.getElementById('add-course').addEventListener('click', ()=>{
+  const name = document.getElementById('new-name').value.trim();
+  const credits = parseFloat(document.getElementById('new-credits').value) || 0;
+  const grade = parseFloat(document.getElementById('new-grade').value) || 0;
+  if(credits <= 0){ alert('Enter valid credits (>0).'); return; }
+  // if input type pct, accept 0-100; if gp, ensure <= scale
+  const id = Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+  cgpaRows.push({id, name, credits, grade});
+  document.getElementById('new-name').value=''; document.getElementById('new-credits').value=''; document.getElementById('new-grade').value='';
+  renderCGPATable();
+});
+
+// clear
+document.getElementById('clear-cgpa').addEventListener('click', ()=>{
+  if(!confirm('Clear all courses?')) return;
+  cgpaRows = []; renderCGPATable();
+});
+
+// when scale or type changes, recompute
+document.getElementById('cgpa-scale').addEventListener('change', computeCGPA);
+document.getElementById('cgpa-type').addEventListener('change', computeCGPA);
+
+// start with two example rows
+cgpaRows = [
+  {id:'r1', name:'Sem 1 — Math', credits:3, grade:3.3},
+  {id:'r2', name:'Sem 1 — Eng', credits:3, grade:3.7},
+];
+renderCGPATable();
+
+/* ====== small UX: keyboard enter triggers for calculators ====== */
+['ielts-listen','ielts-read','ielts-write','ielts-speak'].forEach(id=>{
+  document.getElementById(id).addEventListener('keydown', e=>{
+    if(e.key === 'Enter') document.getElementById('calc-ielts').click();
+  });
+});
+['sat-erw','sat-math'].forEach(id=>{
+  document.getElementById(id).addEventListener('keydown', e=>{
+    if(e.key === 'Enter') document.getElementById('calc-sat').click();
+  });
+});
+['gre-verbal','gre-quant','gre-awa'].forEach(id=>{
+  document.getElementById(id).addEventListener('keydown', e=>{
+    if(e.key === 'Enter') document.getElementById('calc-gre').click();
+  });
+});
+
+/* ====== friendly small help if user pastes weird values ====== */
+document.querySelectorAll('input[type=number]').forEach(inp=>{
+  inp.addEventListener('input', ()=>{
+    // sanitize repeated non-numeric
+    if(inp.value && isNaN(inp.value)) inp.value = inp.value.replace(/[^\d\.\-]/g,'');
+  });
+});
+</script>
+</body>
+</html>
